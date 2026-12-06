@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報授業 一問一答＆計算ドリル（第2回〜第8回）</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --primary: #1e3a8a;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --red: #e60012;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --base-font: 14.5px;
+    --sub-font: 12px;
+  }
+  body.size-sm { --base-font: 13px; --sub-font: 11px; }
+  body.size-md { --base-font: 14.5px; --sub-font: 12px; }
+  body.size-lg { --base-font: 16.5px; --sub-font: 13.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 18px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .app-shell { max-width: 1080px; margin: 0 auto; }
+
+  /* ヘッダー */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #9f1239 100%);
+    color: #fff;
+    padding: 20px 26px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero h1 { margin: 0 0 4px 0; font-size: 20px; letter-spacing: 0.02em; }
+  .hero p { margin: 0; font-size: 12.5px; opacity: 0.88; }
+  .progress-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    padding: 10px 16px;
+    border-radius: 10px;
+    min-width: 240px;
+    flex: 0 1 290px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #34d399;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* コントロールバー */
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .segmented {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 13px;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #475569;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .btn {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s;
+    background: #f8fafc;
+    color: var(--text);
+  }
+  .btn:hover { background: #e2e8f0; }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-print { background: var(--navy); color: #fff; border-color: var(--navy); margin-left: auto; }
+  .btn-print:hover { background: #1e293b; }
+  .btn-red.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .btn-hide.active { background: #d97706; border-color: #d97706; color: #fff; }
+  .btn-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; min-height: 38px; }
+  .btn-danger:hover { background: #fee2e2; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  .filter-select, .search-input {
+    padding: 8px 11px;
+    min-height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+  }
+  .search-input { min-width: 170px; flex: 1; max-width: 260px; }
+  .count-badge { font-size: 12.5px; color: var(--muted); font-weight: bold; padding: 0 4px; }
+
+  .main-card {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  /* ビュー切り替え */
+  .list-view, .flashcard-view, .drill-view { display: none; }
+  .list-view.active, .flashcard-view.active, .drill-view.active { display: block; }
+
+  /* 一覧モード */
+  .section-banner {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 26px 0 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section-banner:first-child { margin-top: 0; }
+  .section-banner .date { font-size: 12px; font-weight: normal; opacity: 0.8; }
+
+  table.qa-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: var(--base-font); }
+  table.qa-table th {
+    background: #f8fafc; color: #475569; font-size: 12px; text-align: left;
+    padding: 9px 12px; border: 1px solid var(--border);
+  }
+  table.qa-table th.col-chk, table.qa-table th.col-num { text-align: center; }
+  table.qa-table tr { break-inside: avoid; page-break-inside: avoid; transition: background 0.15s; }
+  table.qa-table tbody tr:hover { background: #f8fafc; }
+  table.qa-table tbody tr.is-done { background: var(--green-soft); }
+  table.qa-table td { border: 1px solid var(--border); padding: 11px 13px; vertical-align: middle; }
+  .col-num { width: 58px; text-align: center; font-weight: bold; color: #475569; font-size: 12.5px; }
+  .col-q { width: 47%; }
+  .col-a { background: rgba(248, 250, 252, 0.45); cursor: pointer; }
+  .col-chk { width: 116px; text-align: center; }
+
+  .done-btn {
+    width: 100%; min-height: 38px; padding: 6px 10px; border-radius: 8px;
+    border: 1.5px solid #cbd5e1; background: #fff; color: #64748b;
+    font-size: 12.5px; font-weight: bold; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.15s ease; user-select: none;
+  }
+  .done-btn:hover { border-color: var(--green); color: var(--green); background: #f0fdf4; }
+  .done-btn.checked { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 2px 6px rgba(5,150,105,0.25); }
+  .done-btn.checked:hover { background: #047857; }
+  .done-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid currentColor;
+    font-size: 12px; line-height: 1;
+  }
+  .done-btn.checked .done-icon { background: rgba(255,255,255,0.22); border-color: #fff; }
+
+  .ans-wrap { display: block; width: 100%; font-weight: bold; color: #0f4c81; border-radius: 6px; padding: 3px 5px; }
+  .ans-sub { display: block; font-weight: normal; font-size: var(--sub-font); color: #475569; margin-top: 4px; }
+  body.mode-red .ans-wrap { color: var(--red) !important; }
+  body.mode-red .ans-sub { color: #f87171 !important; }
+  body.mode-hide .ans-wrap { color: transparent !important; background: #e2e8f0; user-select: none; }
+  body.mode-hide .ans-wrap .ans-sub { color: transparent !important; }
+  body.mode-hide .ans-wrap::before { content: "クリックして答えを表示"; color: #64748b; font-size: 12px; font-weight: normal; }
+  body.mode-hide .ans-wrap.revealed { color: #0f4c81 !important; background: transparent; }
+  body.mode-hide .ans-wrap.revealed .ans-sub { color: #475569 !important; }
+  body.mode-hide .ans-wrap.revealed::before { content: none; }
+
+  code {
+    background: #f1f5f9; border: 1px solid #e2e8f0; padding: 1px 6px;
+    border-radius: 4px; font-family: Consolas, Monaco, monospace; font-size: 0.92em; color: #0f172a;
+  }
+  .mil-svg {
+    display: inline-block; vertical-align: middle; margin: 6px 0 2px 8px;
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 6px;
+  }
+
+  /* フラッシュカード */
+  .fc-container { max-width: 720px; margin: 8px auto; }
+  .fc-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13.5px; color: var(--muted); font-weight: bold; }
+  .fc-badge { background: var(--accent-soft); color: var(--primary); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; }
+  .fc-card {
+    border: 2px solid #e2e8f0; border-radius: 16px; padding: 30px 28px; min-height: 290px;
+    display: flex; flex-direction: column; justify-content: space-between; background: #fff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  .fc-q-label { font-size: 12.5px; font-weight: bold; color: var(--accent); margin-bottom: 10px; }
+  .fc-question { font-size: 19px; font-weight: bold; color: var(--navy); margin-bottom: 20px; line-height: 1.65; }
+  .fc-question .mil-svg { display: block; margin: 14px 0 4px 0; transform: scale(1.2); transform-origin: left center; }
+  .fc-answer-area { border-top: 2px dashed #e2e8f0; padding-top: 20px; margin-top: 10px; cursor: pointer; }
+  .fc-answer-hidden {
+    background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 22px;
+    text-align: center; color: #475569; font-weight: bold; font-size: 15px; transition: all 0.15s;
+  }
+  .fc-answer-hidden:hover { background: #eff6ff; color: var(--primary); border-color: var(--accent); }
+  .fc-answer-shown { background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 12px; padding: 18px 20px; }
+  .fc-ans-main { font-size: 19px; font-weight: bold; color: #0369a1; }
+  .fc-ans-sub { font-size: 13.5px; color: #334155; margin-top: 8px; }
+  .fc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: space-between; align-items: center; }
+  .fc-nav { display: flex; gap: 8px; }
+  .fc-judge { display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
+  .fc-nav .btn, .fc-judge .btn { min-height: 46px; padding: 10px 18px; font-size: 14px; }
+  .btn-know { background: var(--green); color: #fff; border-color: var(--green); min-width: 130px; }
+  .btn-know:hover { background: #047857; }
+  .btn-again { background: #fff7ed; color: #c2410c; border-color: #fdba74; min-width: 130px; }
+  .btn-again:hover { background: #ffedd5; }
+  .fc-shortcuts { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .empty-state { text-align: center; padding: 46px 20px; color: var(--muted); font-size: 15px; }
+
+  /* 計算・実技ドリルモード */
+  .drill-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .drill-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topic-chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .topic-chip:hover { background: #e2e8f0; }
+  .topic-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .drill-stats {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .stat-pill {
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: var(--navy);
+  }
+  .stat-pill.streak { background: #fef3c7; color: #b45309; }
+
+  .drill-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .drill-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    background: #fff;
+  }
+  .drill-cat-tag {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .drill-q {
+    font-size: 17.5px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .drill-note {
+    font-size: 12.5px;
+    color: #475569;
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border-left: 3px solid #94a3b8;
+  }
+  .drill-input-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .drill-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    font-size: 17px;
+    font-family: Consolas, Monaco, monospace;
+    font-weight: bold;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .drill-input:focus { border-color: var(--accent); }
+  .drill-unit { font-weight: bold; font-size: 15px; color: #334155; }
+  .bit-btn-group {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+  .bit-choice-btn {
+    flex: 1;
+    min-height: 54px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: Consolas, Monaco, monospace;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bit-choice-btn:hover { background: #eff6ff; border-color: var(--accent); color: var(--primary); }
+
+  .drill-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .drill-btns .btn { min-height: 44px; flex: 1; min-width: 110px; }
+
+  .drill-hint-box {
+    margin-top: 14px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+  .drill-hint-box.show { display: block; }
+
+  .drill-result {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    display: none;
+  }
+  .drill-result.show { display: block; }
+  .drill-result.correct { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+  .drill-result.wrong { background: #fef2f2; border: 1.5px solid #fca5a5; }
+  .drill-res-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+  .drill-result.correct .drill-res-title { color: #047857; }
+  .drill-result.wrong .drill-res-title { color: #b91c1c; }
+  .drill-exp {
+    font-size: 13px;
+    color: #1e293b;
+    background: rgba(255,255,255,0.75);
+    padding: 10px 12px;
+    border-radius: 8px;
+    line-height: 1.7;
+  }
+
+  /* 手書き計算メモ（Scratchpad） */
+  .scratch-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    background: #f8fafc;
+  }
+  .scratch-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .scratch-title { font-size: 13.5px; font-weight: bold; color: var(--navy); }
+  .scratch-tools { display: flex; gap: 5px; align-items: center; }
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #94a3b8;
+    cursor: pointer;
+  }
+  .color-dot.active { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.1); }
+  .scratch-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .scratch-btn:hover { background: #e2e8f0; }
+  #scratchCanvas {
+    width: 100%;
+    height: 300px;
+    background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    cursor: crosshair;
+    touch-action: none;
+    display: block;
+  }
+  .scratch-tip {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* トップへ戻るボタン */
+  .scroll-top-btn {
+    position: fixed; right: 16px; bottom: 18px; z-index: 90;
+    width: 46px; height: 46px; border-radius: 50%; border: none;
+    background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 18px; font-weight: bold;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: none;
+  }
+  .scroll-top-btn.show { display: flex; align-items: center; justify-content: center; }
+
+  /* レスポンシブ */
+  @media (max-width: 860px) {
+    .drill-layout { grid-template-columns: 1fr; }
+    #scratchCanvas { height: 240px; }
+  }
+  @media (max-width: 720px) {
+    body { padding: 10px; }
+    .hero { padding: 16px 18px; }
+    .hero h1 { font-size: 17.5px; }
+    .toolbar { position: static; padding: 12px; }
+    .main-card { padding: 14px; }
+    .btn-print { margin-left: 0; width: 100%; }
+
+    table.qa-table thead { display: none; }
+    table.qa-table, table.qa-table tbody, table.qa-table tr, table.qa-table td { display: block; width: 100%; }
+    table.qa-table tr {
+      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+      padding: 12px 14px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    table.qa-table td { border: none; padding: 3px 0; }
+    .col-num { text-align: left; width: auto; color: var(--accent); font-size: 12px; margin-bottom: 2px; }
+    .col-q { width: 100%; font-weight: 500; }
+    .col-a { margin-top: 8px; padding-top: 8px !important; border-top: 1px dashed #cbd5e1 !important; background: transparent; }
+    .col-chk { width: 100%; margin-top: 10px; padding-top: 8px !important; border-top: 1px solid #f1f5f9 !important; text-align: right; }
+    .done-btn { width: auto; min-width: 132px; min-height: 42px; padding: 8px 16px; font-size: 13.5px; }
+
+    .fc-card { padding: 20px 18px; min-height: 240px; }
+    .fc-question { font-size: 16.5px; }
+    .fc-ans-main { font-size: 17px; }
+    .fc-actions { flex-direction: column-reverse; align-items: stretch; }
+    .fc-nav, .fc-judge { width: 100%; }
+    .fc-nav .btn, .fc-judge .btn { flex: 1; min-width: 0; }
+    .fc-shortcuts { display: none; }
+  }
+
+  /* 印刷用 */
+  @page { size: A4; margin: 10mm 11mm; }
+  @media print {
+    body { background: #fff; padding: 0; --base-font: 10.2px; --sub-font: 9.2px; }
+    .no-print, .scroll-top-btn { display: none !important; }
+    .flashcard-view, .drill-view { display: none !important; }
+    .list-view { display: block !important; }
+    .main-card { box-shadow: none; padding: 0; border-radius: 0; }
+    .hero { padding: 10px 14px; margin-bottom: 8px; border-radius: 6px; box-shadow: none; }
+    .hero h1 { font-size: 15.5px; }
+    .hero p { font-size: 10px; }
+    .progress-box { display: none; }
+    .section-banner { margin: 12px 0 5px 0; padding: 4px 10px; font-size: 11.5px; border-radius: 4px; }
+    table.qa-table { margin-bottom: 6px; }
+    table.qa-table th { padding: 4px 6px; font-size: 9.5px; }
+    table.qa-table td { padding: 4.5px 7px; }
+    table.qa-table tbody tr.is-done { background: #fff; }
+    .col-num { width: 42px; font-size: 10px; }
+    .col-chk { width: 32px; }
+    .done-btn { min-height: 0; padding: 0; border: none; background: transparent !important; box-shadow: none !important; width: auto; }
+    .done-label { display: none; }
+    .done-icon { width: 13px; height: 13px; border: 1.2px solid #475569 !important; color: #475569 !important; background: #fff !important; font-size: 10px; }
+    .mil-svg { transform: scale(0.82); transform-origin: left center; margin: 2px 0 0 4px; }
+    body.mode-hide .ans-wrap { background: #fff !important; border-bottom: 1px dashed #94a3b8; border-radius: 0; }
+    body.mode-hide .ans-wrap::before { content: ""; }
+  }
+</style>
+</head>
+<body class="size-md">
+
+<div class="app-shell">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>情報授業 要点完全マスター 一問一答＆計算ドリル</h1>
+        <p>第2回〜第8回：基数変換・文字コード・デジタル化・論理演算・CPU・ネットワーク・Web</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>暗記カードの習得率</span>
+          <span id="progressText">0 / 107 問 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar no-print">
+    <div class="toolbar-row">
+      <div class="segmented">
+        <button class="seg-btn active" id="tabList" onclick="switchView('list')">📋 一覧＆PDF</button>
+        <button class="seg-btn" id="tabCard" onclick="switchView('card')">🗂️ 暗記カード</button>
+        <button class="seg-btn" id="tabDrill" onclick="switchView('drill')">✏️ 計算・実技ドリル</button>
+      </div>
+
+      <div id="qaTopTools" style="display:inline-flex; gap:8px; flex-wrap:wrap; align-items:center; flex:1;">
+        <button class="btn" id="btnShuffle" onclick="toggleShuffle()">🔀 シャッフル</button>
+        <div id="listStyleBtns" style="display:inline-flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn active" id="modeNormal" onclick="setDisplayMode('normal')">通常</button>
+          <button class="btn btn-red" id="modeRed" onclick="setDisplayMode('red')">🟥 赤シート</button>
+          <button class="btn btn-hide" id="modeHide" onclick="setDisplayMode('hide')">🫣 隠す</button>
+        </div>
+        <div class="segmented" title="文字サイズ調整">
+          <button class="seg-btn" id="sizeSm" onclick="setFontSize('sm')">A小</button>
+          <button class="seg-btn active" id="sizeMd" onclick="setFontSize('md')">A中</button>
+          <button class="seg-btn" id="sizeLg" onclick="setFontSize('lg')">A大</button>
+        </div>
+        <button class="btn btn-print" onclick="window.print()">🖨️ PDF保存 / 印刷</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row" id="qaFilterRow">
+      <select class="filter-select" id="chapterFilter" onchange="applyFilters()">
+        <option value="all">すべての回（第2回〜第8回）</option>
+        <option value="2">第2回：N進数の計算と文字コード</option>
+        <option value="3">第3回：情報のデジタル化</option>
+        <option value="4">第4回：図形と動画の表現</option>
+        <option value="5">第5回：論理演算</option>
+        <option value="6">第6回：CPUの処理性能</option>
+        <option value="7">第7回：WANとLAN</option>
+        <option value="8">第8回：Webサイトを閲覧する</option>
+      </select>
+
+      <select class="filter-select" id="statusFilter" onchange="applyFilters()">
+        <option value="all">すべての問題</option>
+        <option value="undone">未習得のみ（苦手対策）</option>
+        <option value="done">習得済みのみ</option>
+      </select>
+
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 単語検索（例: バイアス, NAT）" oninput="applyFilters()">
+      <span class="count-badge" id="filteredCount">表示中: 107問</span>
+      <button class="btn btn-danger" onclick="resetProgress()" style="margin-left:auto;">🗑️ リセット</button>
+    </div>
+  </div>
+
+  <main class="main-card">
+    <div id="listView" class="list-view active"></div>
+    <div id="flashcardView" class="flashcard-view"></div>
+
+    <!-- 計算・実技ドリルビュー -->
+    <div id="drillView" class="drill-view">
+      <div class="drill-header">
+        <div class="drill-topics" id="drillTopics">
+          <button class="topic-chip active" data-topic="all" onclick="setDrillTopic('all')">すべてランダム</button>
+          <button class="topic-chip" data-topic="radix" onclick="setDrillTopic('radix')">基数変換</button>
+          <button class="topic-chip" data-topic="comp" onclick="setDrillTopic('comp')">2の補数</button>
+          <button class="topic-chip" data-topic="fixed" onclick="setDrillTopic('fixed')">固定小数点</button>
+          <button class="topic-chip" data-topic="float" onclick="setDrillTopic('float')">浮動小数点(16bit)</button>
+          <button class="topic-chip" data-topic="data" onclick="setDrillTopic('data')">音・画・動データ量</button>
+          <button class="topic-chip" data-topic="logic" onclick="setDrillTopic('logic')">論理演算</button>
+          <button class="topic-chip" data-topic="cpu" onclick="setDrillTopic('cpu')">CPUクロック</button>
+        </div>
+        <div class="drill-stats">
+          <span class="stat-pill" id="drillScorePill">正解: 0 / 0</span>
+          <span class="stat-pill streak" id="drillStreakPill">🔥 連続: 0</span>
+        </div>
+      </div>
+
+      <div class="drill-layout">
+        <!-- 左：問題カード -->
+        <div class="drill-card">
+          <span class="drill-cat-tag" id="drillCatTag">基数変換</span>
+          <div class="drill-q" id="drillQuestion">問題を読み込み中...</div>
+          <div class="drill-note" id="drillNote"></div>
+
+          <div class="drill-input-area" id="drillInputArea"></div>
+
+          <div class="drill-btns">
+            <button class="btn" onclick="toggleDrillHint()">💡 ヒント</button>
+            <button class="btn btn-primary" id="drillCheckBtn" onclick="checkDrillAnswer()">答え合わせ</button>
+            <button class="btn" onclick="nextDrillProblem()">次の問題 ▶</button>
+          </div>
+
+          <div class="drill-hint-box" id="drillHintBox"></div>
+
+          <div class="drill-result" id="drillResult">
+            <div class="drill-res-title" id="drillResTitle"></div>
+            <div class="drill-exp" id="drillExp"></div>
+          </div>
+        </div>
+
+        <!-- 右：手書き計算メモ -->
+        <div class="scratch-card">
+          <div class="scratch-top">
+            <span class="scratch-title">📝 手書き計算メモ（すだれ算・筆算用）</span>
+            <div class="scratch-tools">
+              <div class="color-dot active" style="background:#0f172a;" onclick="setPenColor('#0f172a', this)" title="黒"></div>
+              <div class="color-dot" style="background:#2563eb;" onclick="setPenColor('#2563eb', this)" title="青"></div>
+              <div class="color-dot" style="background:#dc2626;" onclick="setPenColor('#dc2626', this)" title="赤"></div>
+              <button class="scratch-btn" onclick="undoCanvas()">↩ 戻す</button>
+              <button class="scratch-btn" onclick="clearCanvas()">🗑 消去</button>
+            </div>
+          </div>
+          <canvas id="scratchCanvas" width="600" height="360"></canvas>
+          <div class="scratch-tip">※「次の問題」を押してもメモを消したくない場合はそのまま残ります</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button class="scroll-top-btn no-print" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="一番上へ">↑</button>
+
+<script>
+/* ====== 1. 基本データ（一問一答 107問） ====== */
+const CHAPTERS = {
+  2: { title: "第2回：N進数の計算と文字コード", date: "2026.9.28" },
+  3: { title: "第3回：情報のデジタル化", date: "2026.10.5" },
+  4: { title: "第4回：図形と動画の表現", date: "2026.10.19" },
+  5: { title: "第5回：論理演算", date: "2026.10.26" },
+  6: { title: "第6回：CPUの処理性能", date: "2026.11.2" },
+  7: { title: "第7回：WANとLAN", date: "2026.11.9" },
+  8: { title: "第8回：Webサイトを閲覧する", date: "2026.11.16" }
+};
+
+const SVGS = {
+  AND: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="9" x2="18" y2="9" stroke="#1e293b" stroke-width="2"/><line x1="2" y1="21" x2="18" y2="21" stroke="#1e293b" stroke-width="2"/><path d="M 18,4 L 32,4 A 11,11 0 0 1 32,26 L 18,26 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="43" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`,
+  OR: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="9" x2="20" y2="9" stroke="#1e293b" stroke-width="2"/><line x1="2" y1="21" x2="20" y2="21" stroke="#1e293b" stroke-width="2"/><path d="M 16,4 Q 25,15 16,26 L 28,26 Q 40,25 46,15 Q 40,5 28,4 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="46" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`,
+  NOT: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="15" x2="16" y2="15" stroke="#1e293b" stroke-width="2"/><path d="M 16,5 L 38,15 L 16,25 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="41.5" cy="15" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="45" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`,
+  NAND: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="9" x2="15" y2="9" stroke="#1e293b" stroke-width="2"/><line x1="2" y1="21" x2="15" y2="21" stroke="#1e293b" stroke-width="2"/><path d="M 15,4 L 29,4 A 11,11 0 0 1 29,26 L 15,26 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="43.5" cy="15" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="47" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`,
+  NOR: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="9" x2="17" y2="9" stroke="#1e293b" stroke-width="2"/><line x1="2" y1="21" x2="17" y2="21" stroke="#1e293b" stroke-width="2"/><path d="M 13,4 Q 22,15 13,26 L 25,26 Q 37,25 43,15 Q 37,5 25,4 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="46.5" cy="15" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="50" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`,
+  XOR: `<svg class="mil-svg" width="70" height="34" viewBox="0 0 60 30"><line x1="2" y1="9" x2="14" y2="9" stroke="#1e293b" stroke-width="2"/><line x1="2" y1="21" x2="14" y2="21" stroke="#1e293b" stroke-width="2"/><path d="M 11,4 Q 20,15 11,26" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M 17,4 Q 26,15 17,26 L 29,26 Q 41,25 47,15 Q 41,5 29,4 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="47" y1="15" x2="58" y2="15" stroke="#1e293b" stroke-width="2"/></svg>`
+};
+
+const QUIZ_DATA = [
+  { id: 1, ch: 2, q: "桁上がりの基準となる数を何というか？（10進数は10、2進数は2、16進数は16）", a: "基数" },
+  { id: 2, ch: 2, q: "コンピュータで2進数を使う理由は、集積回路（IC）が何通りしか判別できないためか？", a: "「電圧が高い／低い」の2通り" },
+  { id: 3, ch: 2, q: "16進数では <code>0〜9</code> と、10〜15を表すために何を使うか？", a: "A(10), B(11), C(12), D(13), E(14), F(15)" },
+  { id: 4, ch: 2, q: "N進数を10進数へ変換する際、各桁に何を掛けて足し合わせるか？", a: "Nの累乗（重み）" },
+  { id: 5, ch: 2, q: "10進数をN進数へ変換する際、商が0になるまでNで何（割り算）をし、余りをどう並べるか？", a: "すだれ算し、余りを下から上に並べる" },
+  { id: 6, ch: 2, q: "【計算】2進数 <code>111</code> を10進数にすると？", a: "7", sub: "1×2² + 1×2¹ + 1×2⁰ = 4+2+1" },
+  { id: 7, ch: 2, q: "【計算】16進数 <code>2BD</code> を10進数にすると？", a: "701", sub: "2×16² + 11×16¹ + 13×16⁰ = 512+176+13" },
+  { id: 8, ch: 2, q: "【対応】10進数の <code>10</code>、<code>12</code>、<code>15</code>、<code>16</code> をそれぞれ（2進数／16進数）で表すと？", a: "10：(1010/A)、12：(1100/C)、15：(1111/F)、16：(10000/10)" },
+  { id: 9, ch: 2, q: "2進数で正負を扱うときは、必ず何（例：4bitなど）を決定して表現するか？", a: "bit長" },
+  { id: 10, ch: 2, q: "4bitの「符号なし」で表現できる範囲はいくつからいくつか？", a: "0 〜 15" },
+  { id: 11, ch: 2, q: "4bitの「符号あり」で表現できる範囲はいくつからいくつか？また、どこが <code>1</code> だと負の値になるか？", a: "-8 〜 7 ／ 最高位が 1 のとき負", sub: "1000 が -8、1111 が -1" },
+  { id: 12, ch: 2, q: "元の数と足すと桁上がりが起こる最小の数（2進数のマイナス表現に使う数）を何というか？", a: "補数" },
+  { id: 13, ch: 2, q: "2進数の補数の求め方（覚え方）を答えよ。", a: "0と1を反転させて、最後に1を足す" },
+  { id: 14, ch: 2, q: "【計算】4bitの <code>0101</code> (5) を補数にして -5 を表すとどうなるか？", a: "1011", sub: "0101 → 反転 1010 → +1 → 1011" },
+  { id: 15, ch: 2, q: "固定小数点の「2進→10進」では、小数点以下第1位〜第3位に何を掛けて足すか？", a: "2⁻¹(0.5), 2⁻²(0.25), 2⁻³(0.125)…", sub: "例：0.1011 = 0.5+0.125+0.0625 = 0.6875" },
+  { id: 16, ch: 2, q: "固定小数点の「10進→2進」では、何の計算を繰り返し、整数部分をどう読むか？", a: "2⁻¹で割る（＝2を掛ける）を繰り返し、上から下へ読む", sub: "例：0.625 → 0.101" },
+  { id: 17, ch: 2, q: "浮動小数点Step1で、整数部分を1桁に統一（<code>1.xxx × 2ⁿ</code>）する処理を何というか？", a: "正規化", sub: "例：111.01 → +1.1101 × 2²" },
+  { id: 18, ch: 2, q: "浮動小数点Step2（桁整理）でbit数を割り当てる3つの部分は何か？（正0/負1の部分・指数・小数点以下）", a: "符号部・指数部・仮数部" },
+  { id: 19, ch: 2, q: "浮動小数点Step3で、指数部に加算して2進数化するための値（<code>2⁽ⁿ⁻¹⁾-1</code>）を何というか？", a: "バイアス" },
+  { id: 20, ch: 2, q: "浮動小数点 <strong>16bit</strong> の「符号部・指数部・仮数部・バイアス」はそれぞれいくつ？", a: "符号1bit・指数5bit・仮数10bit ／ バイアス15" },
+  { id: 21, ch: 2, q: "浮動小数点 <strong>32bit</strong> の「符号部・指数部・仮数部・バイアス」はそれぞれいくつ？", a: "符号1bit・指数8bit・仮数23bit ／ バイアス127" },
+  { id: 22, ch: 2, q: "浮動小数点 <strong>64bit</strong> の「符号部・指数部・仮数部・バイアス」はそれぞれいくつ？", a: "符号1bit・指数11bit・仮数52bit ／ バイアス1023" },
+  { id: 23, ch: 2, q: "各文字に割り当てられた固有の番号を何というか？", a: "文字コード" },
+  { id: 24, ch: 2, q: "日本語用文字コードは複数あるため、設定が合わないと何が起きるか？", a: "文字化け" },
+  { id: 25, ch: 2, q: "データを規則に基づき別形式へ変換すること、また元に戻すことをそれぞれ何というか？", a: "変換：エンコード ／ 元に戻す：デコード" },
+  { id: 26, ch: 2, q: "世界中の様々な言語の文字を統一して扱える文字コード（UTF-8など）は何か？", a: "Unicode" },
+  { id: 27, ch: 2, q: "7bitで英数字や記号などを表している最も基本的な文字コードは何か？", a: "ASCIIコード" },
+  { id: 28, ch: 2, q: "ASCIIコードに8bitの半角カタカナと16bitの漢字を加えて日本語を扱えるようにした文字コードは？", a: "JISコード" },
+  { id: 29, ch: 2, q: "JISコードで8bitだった半角カタカナを、漢字と同様16bitで扱うようにした文字コードは？", a: "Shift_JISコード" },
+  { id: 30, ch: 2, q: "UNIX系のOSで広く扱われている日本語文字コードは何か？", a: "EUC-JPコード" },
+
+  { id: 31, ch: 3, q: "情報量の最小の単位と、それを8つまとめた単位（1B = 8bit）をそれぞれ何というか？", a: "最小：bit（ビット） ／ 8bit：Byte（バイト, B）" },
+  { id: 32, ch: 3, q: "情報量の単位（KB→MB→GB→TB→PB→EB）の繰り上がりは何倍ごとか？", a: "1,024（= 2¹⁰）倍ごと" },
+  { id: 33, ch: 3, q: "光や音、温度などの現実世界に存在する連続的なデータを何というか？", a: "アナログデータ" },
+  { id: 34, ch: 3, q: "0と1の信号で表現された、通信時のノイズで一部破損しても復元しやすいデータを何というか？", a: "デジタルデータ" },
+  { id: 35, ch: 3, q: "A/D変換の3ステップを順番にすべて答えよ。", a: "①標本化 → ②量子化 → ③符号化" },
+  { id: 36, ch: 3, q: "A/D変換で、アナログデータを一定間隔で測定することを何というか？", a: "標本化（Sampling）" },
+  { id: 37, ch: 3, q: "A/D変換で、連続的な値を最も近しい一定間隔のサンプル値に丸めることを何というか？", a: "量子化（Quantization）" },
+  { id: 38, ch: 3, q: "A/D変換で、デジタルデータを伝送・記録に適した形式（0と1など）に変換することを何というか？", a: "符号化（Encoding）" },
+  { id: 39, ch: 3, q: "音声データ量 [bit] を求める公式を答えよ。", a: "量子化ビット数[bit] × 標本化周波数[Hz] × 時間[s] × チャンネル数" },
+  { id: 40, ch: 3, q: "音声データのチャンネル数について、モノラルとステレオはそれぞれいくつになるか？", a: "モノラル＝1、ステレオ＝2", sub: "例題(24bit, 100kHz, ステレオ, 30秒) ≒ 17.2MB" },
+  { id: 41, ch: 3, q: "アナログ→デジタル変換の際、元の信号の「最大周波数の2倍より高い周波数」で標本化すれば元の信号を再現できる理論を何というか？", a: "標本化定理" },
+  { id: 42, ch: 3, q: "パルス符号変調方式といい、音楽などのアナログ信号をデジタル信号に変換する方式の1つは？", a: "PCM" },
+  { id: 43, ch: 3, q: "人間の聴覚を超えるレベルの高精細なオーディオ（音楽CDより高品質）を何というか？", a: "ハイレゾオーディオ" },
+  { id: 44, ch: 3, q: "音声データを無線で送受信するシステムを何というか？（※受信した出力データは何というか？）", a: "ワイヤレスオーディオ（※ワイヤレスサウンド）" },
+  { id: 45, ch: 3, q: "マイクやスピーカーなど、音声の入出力を行う周辺機器のことを何というか？", a: "オーディオデバイス" },
+  { id: 46, ch: 3, q: "聞き手の周囲を3つ以上のスピーカーで囲んでいる状態のことを何というか？", a: "サラウンド" },
+  { id: 47, ch: 3, q: "圧縮技術により、情報量を減らした音楽データのことを何というか？", a: "圧縮音源" },
+
+  { id: 48, ch: 4, q: "画像データ量 [bit] を求める公式を答えよ。", a: "カラー表現階調 [bit/px] × 解像度 [px]（横px × 縦px）" },
+  { id: 49, ch: 4, q: "フルカラー（RGB各色8bit × 3色）のカラー表現階調は何 bit/px か？", a: "24bit/px", sub: "例題(24bit, 1080×1080) ≒ 3.3MB" },
+  { id: 50, ch: 4, q: "動画データ量 [bit] を求める公式を答えよ。", a: "カラー階調 [bit] × 解像度 [px] × フレームレート [fps] × 時間 [s]", sub: "例題(8bit, 180×180, 16fps, 10秒) ≒ 4.9MB" },
+  { id: 51, ch: 4, q: "1秒間に表示される静止画（フレーム）の数を何というか？（単位も）", a: "フレームレート（fps）" },
+  { id: 52, ch: 4, q: "デジカメ標準で、上書きやリサイズでも画質劣化する（<strong>不可逆圧縮</strong>）画像形式の拡張子は？", a: ".jpeg（JPEG）" },
+  { id: 53, ch: 4, q: "何度保存しても画像が劣化しにくい（<strong>可逆性圧縮</strong>）画像形式の拡張子は？", a: ".png（PNG）" },
+  { id: 54, ch: 4, q: "8ビットカラーの静止画（動画）を圧縮し、色数が少なくデータ量を抑えられる画像形式の拡張子は？", a: ".gif（GIF）" },
+  { id: 55, ch: 4, q: "シアン・マゼンタ・イエロー・ブラックの4色を使う<strong>印刷物用</strong>のカラーモードは？", a: "CMYKカラー" },
+  { id: 56, ch: 4, q: "赤・緑・青の3色を使う<strong>ディスプレイ用</strong>のカラーモードは？", a: "RGBカラー" },
+  { id: 57, ch: 4, q: "人が認知できる全色域をカバーする（ディスプレイ調整不可）カラーモードは？", a: "Labカラー" },
+  { id: 58, ch: 4, q: "最大256色までの色を使用できるカラーモードは？", a: "インデックスカラー" },
+  { id: 59, ch: 4, q: "黒と白の254段階の濃淡で灰色を表現するカラーモードは？", a: "グレースケール" },
+  { id: 60, ch: 4, q: "ピクセルの集まりで表現し、写真が得意だが拡大すると<strong>ジャギー</strong>が発生して荒くなる画像は？", a: "ラスタ画像", sub: "ペイント系 / JPEG, PNG, GIF" },
+  { id: 61, ch: 4, q: "点・線・面の座標や直線情報で表現し、拡大/縮小しても<strong>画質が劣化しない</strong>画像は？", a: "ベクタ画像", sub: "ドロー系 / AI, EPS, SVG" },
+
+  { id: 62, ch: 5, q: "物理的に触れる装置（交換しない限り変更不可）を何というか？", a: "ハードウェア" },
+  { id: 63, ch: 5, q: "指示を与えるプログラム（書き換えで振る舞いが変わる）を何というか？", a: "ソフトウェア" },
+  { id: 64, ch: 5, q: "コンピュータの五大装置をすべて答えよ。（①＋②＝CPU）", a: "①制御装置、②演算装置、③記憶装置、④入力装置、⑤出力装置" },
+  { id: 65, ch: 5, q: "演算装置が行う「数値を扱う処理」と「電気信号を扱う処理」をそれぞれ何というか？", a: "算術演算（加減乗除） ／ 論理演算" },
+  { id: 66, ch: 5, q: "電気が流れている状態と流れていない状態の数値・英語表現、および入出力の関係を表にしたものを何というか？", a: "1（真 / True）、0（偽 / False） ／ 真理値表" },
+  { id: 67, ch: 5, q: "2つの入力値が<strong>ともに真(1)</strong>のとき真(1)を返す論理演算は？", svg: "AND", a: "論理積（AND）", sub: "0,0→0 / 0,1→0 / 1,0→0 / 1,1→1" },
+  { id: 68, ch: 5, q: "<strong>少なくとも1つ</strong>が真(1)のとき真(1)を返す論理演算は？", svg: "OR", a: "論理和（OR）", sub: "0,0→0 / 0,1→1 / 1,0→1 / 1,1→1" },
+  { id: 69, ch: 5, q: "入力値の真偽を<strong>反転</strong>させる論理演算は？", svg: "NOT", a: "論理否定（NOT）", sub: "0→1 / 1→0" },
+  { id: 70, ch: 5, q: "ANDの結果をすべて反転したもの（1,1のときだけ0）を何というか？", svg: "NAND", a: "否定論理積（NAND）", sub: "0,0→1 / 0,1→1 / 1,0→1 / 1,1→0" },
+  { id: 71, ch: 5, q: "ORの結果をすべて反転したもの（0,0のときだけ1）を何というか？", svg: "NOR", a: "否定論理和（NOR）", sub: "0,0→1 / 0,1→0 / 1,0→0 / 1,1→0" },
+  { id: 72, ch: 5, q: "2つの入力値が<strong>異なる</strong>とき真(1)を返す論理演算（ORの重複部を排除）は？", svg: "XOR", a: "排他的論理和（XOR）", sub: "0,0→0 / 0,1→1 / 1,0→1 / 1,1→0" },
+
+  { id: 73, ch: 6, q: "コンピュータで「考える」役割を持ち、演算装置と制御装置で構成される装置は何か？", a: "CPU（中央処理装置）" },
+  { id: 74, ch: 6, q: "「補助記憶装置」「主記憶装置」「CPU」におけるデータのやり取りの流れを順に答えよ。", a: "①補助記憶装置 → 主記憶装置へ渡す → ②CPUが処理 → ③補助記憶装置へ保存" },
+  { id: 75, ch: 6, q: "「作業机」に例えられ、CPUから<strong>直接アクセス可能</strong>で、<strong>電源を切ると消える</strong>記憶装置は？", a: "主記憶装置（メインメモリ）" },
+  { id: 76, ch: 6, q: "「本棚」に例えられ、データを<strong>永続的</strong>に保管できるが、CPUからは<strong>直接アクセスできない</strong>記憶装置は？", a: "補助記憶装置（ストレージ）" },
+  { id: 77, ch: 6, q: "CPUの処理性能に関わる4つの重要要素を答えよ。（例えもあわせて確認）", a: "①コア（作業員の数）、②スレッド（作業台）、③クロック周波数（作業スピード）、④レジスタ（一時作業スペース）" },
+  { id: 78, ch: 6, q: "実際に計算・処理を行う核を複数備えたCPUを何というか？", a: "マルチコアプロセッサ", sub: "目安：軽作業4コア〜 / 中程度6コア〜 / 重作業8コア〜" },
+  { id: 79, ch: 6, q: "1コアが複数スレッドを並行処理する技術を何というか？", a: "マルチスレッディング" },
+  { id: 80, ch: 6, q: "1秒間に処理できる動作回数（単位：<strong>GHz</strong>＝1秒に10億回）と、1周期の時間をそれぞれ何というか？", a: "動作回数：クロック周波数 ／ 1周期の時間：クロックサイクル" },
+  { id: 81, ch: 6, q: "同種CPUでクロック周波数を上げるほど何が増加するため、放熱処理が重要になるか？", a: "発熱量" },
+  { id: 82, ch: 6, q: "【計算】<code>1.6GHz</code> で1命令に <code>4クロック</code> かかるCPUは、1秒間に何回の処理を行えるか？", a: "4×10⁸ 回（4億回/秒）", sub: "1.6×10⁹ ÷ 4 = 4×10⁸" },
+  { id: 83, ch: 6, q: "CPU内部の極めて小さく超高速な記憶領域を何というか？また、その3つの用途は？", a: "レジスタ", sub: "①演算データの保持 ②演算結果の保存 ③命令アドレスの保存" },
+
+  { id: 84, ch: 7, q: "家庭やオフィス内などの狭い範囲のネットワークを何というか？（正式名称も）", a: "LAN（Local Area Network）" },
+  { id: 85, ch: 7, q: "広い範囲でコンピュータやLAN同士を接続するネットワーク（インターネットもその一種）を何というか？", a: "WAN（Wide Area Network）" },
+  { id: 86, ch: 7, q: "LANケーブルを使った有線LANは、無線LANに比べてどのような特徴（メリット）があるか？", a: "通信速度が安定し、障害物や電波の影響を受けにくい" },
+  { id: 87, ch: 7, q: "LANにつながれた複数の機器同士を接続する集線装置を何というか？", a: "ハブ（スイッチングハブ）" },
+  { id: 88, ch: 7, q: "異なるネットワーク同士を接続する装置を何というか？また、その主な3つの役割は？", a: "ルータ", sub: "①ルーティング（経路制御） ②IPアドレス管理 ③ファイアウォール機能" },
+  { id: 89, ch: 7, q: "電波を用いて有線ネットワークを無線化する装置（単体でネット接続機能なし）を何というか？", a: "アクセスポイント（無線LANアクセスポイント）" },
+  { id: 90, ch: 7, q: "Network Interface Cardの略で、データをやり取りする出入り口となる部品・装置は？", a: "NIC" },
+  { id: 91, ch: 7, q: "光通信回線の光信号とLAN内の電気信号を変換する装置（Optical Network Unit）を何というか？", a: "ONU（光回線終端装置）" },
+  { id: 92, ch: 7, q: "家庭内の接続の流れを「光ファイバー」から「PC・スマホ」まで順番に答えよ。", a: "光ファイバー → 光コンセント → ONU →（LANケーブル）→ ルータ → 有線/無線でPC・スマホへ" },
+  { id: 93, ch: 7, q: "電話回線のように、2点間を直接接続して回線を専有し、通信品質が高いデータ通信手法は？", a: "回線交換方式" },
+  { id: 94, ch: 7, q: "インターネットのようにデータを分割して混在送信し、動的に経路を選ぶ通信手法は？（特徴も）", a: "パケット交換方式", sub: "到着順序が入れ替わることがある" },
+
+  { id: 95, ch: 8, q: "情報を閲覧するために<strong>リクエスト</strong>を出すコンピュータと、受けて情報を返す（<strong>レスポンス</strong>）コンピュータは？", a: "出す側：クライアント ／ 返す側：サーバ" },
+  { id: 96, ch: 8, q: "クライアント→サーバへの【リクエスト】の3ステップを順番に答えよ。", a: "1. URLの解析 → 2. 接続の確立 → 3. データの要求" },
+  { id: 97, ch: 8, q: "サーバ→クライアントへの【レスポンス】の送信で主に使われる通信プロトコルは何か？", a: "HTTP / HTTPS" },
+  { id: 98, ch: 8, q: "ブラウザの描画において、<strong>HTML・CSS・JS（JavaScript）</strong>はそれぞれどんな役割か？", a: "HTML：骨組み ／ CSS：デザイン ／ JS：動きをつける" },
+  { id: 99, ch: 8, q: "IPアドレスに対応付けられる、コンピュータを区別するための名前を何というか？", a: "ドメイン名" },
+  { id: 100, ch: 8, q: "ドメイン名をIPアドレスに変換するシステム（「電話帳」のようなイメージ）を何というか？", a: "DNS（Domain Name System）" },
+  { id: 101, ch: 8, q: "ドメイン名で特定されたコンピュータ内のファイルやフォルダまで直接指定する記法を何というか？また、4つの構成要素は？", a: "URL", sub: "プロトコル(http://) + ドメイン名 + フォルダ名 + ファイル名" },
+  { id: 102, ch: 8, q: "ネットワークに接続しているコンピュータを識別するための番号（現実世界の「住所」）を何というか？", a: "IPアドレス" },
+  { id: 103, ch: 8, q: "<strong>IPv4</strong>は何bitで、何bitごとに何の記号で区切り何進数で表すか？また、何が問題となっているか？", a: "32bit、8bitごとに「.」で区切り10進数 ／ 枯渇問題" },
+  { id: 104, ch: 8, q: "<strong>IPv6</strong>は何bitで、何bitごとに何の記号で区切り何進数で表すか？", a: "128bit、16bitごとに「:」で区切り16進数" },
+  { id: 105, ch: 8, q: "ネット接続機器の世界唯一のIP（「外線番号」）と、LAN内だけで使われるIP（「内線番号」）をそれぞれ何というか？", a: "グローバルIPアドレス ／ プライベートIPアドレス" },
+  { id: 106, ch: 8, q: "プライベートIPをグローバルIPに変換する技術、およびIPアドレスを自動割当するプロトコルをそれぞれ何というか？", a: "変換技術：NAT ／ 自動割当プロトコル：DHCP" },
+  { id: 107, ch: 8, q: "【参考】調査しにくい数量・規模を、最低限の知識と論理的思考力で短時間に推定する手法を何というか？", a: "フェルミ推定" }
+];
+
+/* ====== 2. 暗記＆一覧モードロジック ====== */
+const STORAGE_KEY = "joho_quiz_done_v4";
+const SIZE_KEY = "joho_quiz_size_v4";
+let doneSet = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) doneSet = new Set(saved);
+  const savedSize = localStorage.getItem(SIZE_KEY);
+  if (savedSize) setFontSize(savedSize, false);
+} catch (e) {}
+
+let currentView = "list";
+let isShuffled = false;
+let displayMode = "normal";
+let filteredList = [...QUIZ_DATA];
+let cardIndex = 0;
+let cardAnswerShown = false;
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (e) {}
+  updateProgressUI();
+}
+function updateProgressUI() {
+  const total = QUIZ_DATA.length;
+  const done = doneSet.size;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressText").textContent = `${done} / ${total} 問 (${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+function setFontSize(size, save = true) {
+  document.body.classList.remove("size-sm", "size-md", "size-lg");
+  document.body.classList.add("size-" + size);
+  document.getElementById("sizeSm").classList.toggle("active", size === "sm");
+  document.getElementById("sizeMd").classList.toggle("active", size === "md");
+  document.getElementById("sizeLg").classList.toggle("active", size === "lg");
+  if (save) { try { localStorage.setItem(SIZE_KEY, size); } catch (e) {} }
+}
+function switchView(view) {
+  currentView = view;
+  document.getElementById("tabList").classList.toggle("active", view === "list");
+  document.getElementById("tabCard").classList.toggle("active", view === "card");
+  document.getElementById("tabDrill").classList.toggle("active", view === "drill");
+
+  document.getElementById("listView").classList.toggle("active", view === "list");
+  document.getElementById("flashcardView").classList.toggle("active", view === "card");
+  document.getElementById("drillView").classList.toggle("active", view === "drill");
+
+  const isQA = view !== "drill";
+  document.getElementById("qaTopTools").style.display = isQA ? "inline-flex" : "none";
+  document.getElementById("qaFilterRow").style.display = isQA ? "flex" : "none";
+  document.getElementById("listStyleBtns").style.display = view === "list" ? "inline-flex" : "none";
+
+  if (view === "drill" && !currentDrill) nextDrillProblem();
+  else render();
+}
+function setDisplayMode(mode) {
+  displayMode = mode;
+  document.body.classList.remove("mode-red", "mode-hide");
+  document.getElementById("modeNormal").classList.toggle("active", mode === "normal");
+  document.getElementById("modeRed").classList.toggle("active", mode === "red");
+  document.getElementById("modeHide").classList.toggle("active", mode === "hide");
+  if (mode === "red") document.body.classList.add("mode-red");
+  if (mode === "hide") {
+    document.body.classList.add("mode-hide");
+    document.querySelectorAll(".ans-wrap").forEach(el => el.classList.remove("revealed"));
+  }
+}
+function toggleShuffle() {
+  isShuffled = !isShuffled;
+  const btn = document.getElementById("btnShuffle");
+  btn.classList.toggle("active", isShuffled);
+  btn.textContent = isShuffled ? "🔀 シャッフル中" : "🔀 シャッフル";
+  applyFilters();
+}
+function applyFilters() {
+  const chVal = document.getElementById("chapterFilter").value;
+  const stVal = document.getElementById("statusFilter").value;
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  let list = QUIZ_DATA.filter(item => {
+    if (chVal !== "all" && String(item.ch) !== chVal) return false;
+    const isDone = doneSet.has(item.id);
+    if (stVal === "done" && !isDone) return false;
+    if (stVal === "undone" && isDone) return false;
+    if (kw) {
+      const text = (item.q + " " + item.a + " " + (item.sub || "")).replace(/<[^>]+>/g, "").toLowerCase();
+      if (!text.includes(kw)) return false;
+    }
+    return true;
+  });
+  if (isShuffled) {
+    list = [...list];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+  filteredList = list;
+  cardIndex = 0;
+  cardAnswerShown = false;
+  document.getElementById("filteredCount").textContent = `表示中: ${filteredList.length}問`;
+  render();
+}
+function toggleDone(id) {
+  const willBeDone = !doneSet.has(id);
+  if (willBeDone) doneSet.add(id);
+  else doneSet.delete(id);
+  saveProgress();
+  const row = document.querySelector(`tr[data-id="${id}"]`);
+  if (row) {
+    row.classList.toggle("is-done", willBeDone);
+    const btn = row.querySelector(".done-btn");
+    if (btn) {
+      btn.classList.toggle("checked", willBeDone);
+      btn.innerHTML = `<span class="done-icon">${willBeDone ? "✓" : ""}</span><span class="done-label">${willBeDone ? "習得済" : "未習得"}</span>`;
+    }
+  }
+}
+function resetProgress() {
+  if (!confirm("すべての習得チェックをリセットしますか？")) return;
+  doneSet.clear();
+  saveProgress();
+  applyFilters();
+}
+function render() { renderList(); renderCard(); }
+function renderList() {
+  const container = document.getElementById("listView");
+  if (filteredList.length === 0) {
+    container.innerHTML = `<div class="empty-state">条件に一致する問題がありません。</div>`;
+    return;
+  }
+  if (isShuffled) {
+    container.innerHTML = buildTableHtml(filteredList, true);
+  } else {
+    let html = "";
+    const chapters = [...new Set(filteredList.map(x => x.ch))];
+    chapters.forEach(ch => {
+      const info = CHAPTERS[ch];
+      const items = filteredList.filter(x => x.ch === ch);
+      html += `<div class="section-banner"><span>${info.title}</span><span class="date">${info.date}</span></div>`;
+      html += buildTableHtml(items, false);
+    });
+    container.innerHTML = html;
+  }
+}
+function buildTableHtml(items, showChapterTag) {
+  const rows = items.map(item => {
+    const isDone = doneSet.has(item.id);
+    const svgHtml = item.svg ? SVGS[item.svg] : "";
+    const chTag = showChapterTag ? ` <span style="font-size:11px;color:#64748b;font-weight:normal;">(第${item.ch}回)</span>` : "";
+    const subHtml = item.sub ? `<span class="ans-sub">${item.sub}</span>` : "";
+    return `
+      <tr data-id="${item.id}" class="${isDone ? "is-done" : ""}">
+        <td class="col-num">Q${item.id}${chTag}</td>
+        <td class="col-q">${item.q}${svgHtml}</td>
+        <td class="col-a"><span class="ans-wrap">${item.a}${subHtml}</span></td>
+        <td class="col-chk">
+          <button type="button" class="done-btn ${isDone ? "checked" : ""}" onclick="toggleDone(${item.id})">
+            <span class="done-icon">${isDone ? "✓" : ""}</span><span class="done-label">${isDone ? "習得済" : "未習得"}</span>
+          </button>
+        </td>
+      </tr>`;
+  }).join("");
+  return `<table class="qa-table"><thead><tr><th class="col-num">No.</th><th class="col-q">問題</th><th class="col-a">答え</th><th class="col-chk">習得状況</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderCard() {
+  const container = document.getElementById("flashcardView");
+  if (filteredList.length === 0) {
+    container.innerHTML = `<div class="empty-state">表示できる問題がありません！🎉</div>`;
+    return;
+  }
+  if (cardIndex >= filteredList.length) cardIndex = 0;
+  const item = filteredList[cardIndex];
+  const isDone = doneSet.has(item.id);
+  const chTitle = CHAPTERS[item.ch].title;
+  const svgHtml = item.svg ? SVGS[item.svg] : "";
+  const subHtml = item.sub ? `<div class="fc-ans-sub">${item.sub}</div>` : "";
+  container.innerHTML = `
+    <div class="fc-container">
+      <div class="fc-meta">
+        <span class="fc-badge">${chTitle}</span>
+        <span>${cardIndex + 1} / ${filteredList.length} 問目 ${isDone ? "✅習得済" : ""}</span>
+      </div>
+      <div class="fc-card">
+        <div>
+          <div class="fc-q-label">QUESTION #${item.id}</div>
+          <div class="fc-question">${item.q}${svgHtml}</div>
+        </div>
+        <div class="fc-answer-area" onclick="toggleCardAnswer()">
+          ${cardAnswerShown
+            ? `<div class="fc-answer-shown"><div class="fc-ans-main">${item.a}</div>${subHtml}</div>`
+            : `<div class="fc-answer-hidden">👁️ タップ（または Spaceキー）で答えを表示</div>`
+          }
+        </div>
+      </div>
+      <div class="fc-actions">
+        <div class="fc-nav">
+          <button class="btn" onclick="moveCard(-1)">◀ 前へ</button>
+          <button class="btn" onclick="moveCard(1)">次へ ▶</button>
+        </div>
+        <div class="fc-judge">
+          <button class="btn btn-again" onclick="judgeCard(false)">🔁 まだ</button>
+          <button class="btn btn-know" onclick="judgeCard(true)">👍 覚えた！</button>
+        </div>
+      </div>
+      <div class="fc-shortcuts">PCショートカット：[Space] 答え表示 ／ [← / →] 前後の問題 ／ [Enter] 覚えた！</div>
+    </div>`;
+}
+function toggleCardAnswer() { cardAnswerShown = !cardAnswerShown; renderCard(); }
+function moveCard(delta) {
+  if (filteredList.length === 0) return;
+  cardIndex = (cardIndex + delta + filteredList.length) % filteredList.length;
+  cardAnswerShown = false;
+  renderCard();
+}
+function judgeCard(known) {
+  if (filteredList.length === 0) return;
+  const item = filteredList[cardIndex];
+  if (known) doneSet.add(item.id);
+  else doneSet.delete(item.id);
+  saveProgress();
+  if (document.getElementById("statusFilter").value !== "all") {
+    filteredList.splice(cardIndex, 1);
+    if (cardIndex >= filteredList.length) cardIndex = 0;
+    cardAnswerShown = false;
+    document.getElementById("filteredCount").textContent = `表示中: ${filteredList.length}問`;
+    render();
+  } else {
+    moveCard(1);
+  }
+}
+
+document.getElementById("listView").addEventListener("click", (e) => {
+  const cell = e.target.closest(".col-a");
+  if (cell && document.body.classList.contains("mode-hide")) {
+    const wrap = cell.querySelector(".ans-wrap");
+    if (wrap) wrap.classList.toggle("revealed");
+  }
+});
+window.addEventListener("scroll", () => {
+  document.getElementById("scrollTopBtn").classList.toggle("show", window.scrollY > 300);
+});
+
+/* ====== 3. 計算・実技ドリルエンジン ====== */
+let drillTopic = "all";
+let currentDrill = null;
+let drillSolved = false;
+let drillTotal = 0;
+let drillCorrect = 0;
+let drillStreak = 0;
+
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function setDrillTopic(topic) {
+  drillTopic = topic;
+  document.querySelectorAll(".topic-chip").forEach(el => {
+    el.classList.toggle("active", el.dataset.topic === topic);
+  });
+  nextDrillProblem();
+}
+
+function generateDrillProblem(topic) {
+  const topics = ["radix", "comp", "fixed", "float", "data", "logic", "cpu"];
+  const chosen = topic === "all" ? pick(topics) : topic;
+
+  /* --- 1. 基数変換 --- */
+  if (chosen === "radix") {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // 2進 → 10進
+      const dec = randInt(10, 125);
+      const bin = dec.toString(2);
+      const terms = [...bin].map((b, i) => b === "1" ? `1×2^${bin.length - 1 - i}(${Math.pow(2, bin.length - 1 - i)})` : null).filter(Boolean);
+      return {
+        tag: "第2回：基数変換（2進 → 10進）",
+        q: `2進数 <code>${bin}</code> を10進数に変換しなさい。`,
+        note: "半角数字で入力してください。",
+        unit: "(10進数)",
+        placeholder: "例: 45",
+        hint: "各桁に 2の累乗（1, 2, 4, 8, 16, 32, 64…）を掛けて足し合わせます。",
+        answer: String(dec),
+        check: (v) => v.trim() === String(dec),
+        exp: `<code>${bin}</code> = ${terms.join(" + ")} = <strong>${dec}</strong>`
+      };
+    } else if (mode === 2) {
+      // 10進 → 2進
+      const dec = randInt(11, 95);
+      const bin = dec.toString(2);
+      let steps = [], cur = dec;
+      while (cur > 0) { steps.push(`${cur} ÷ 2 = ${Math.floor(cur/2)} 余り <strong>${cur % 2}</strong>`); cur = Math.floor(cur/2); }
+      return {
+        tag: "第2回：基数変換（10進 → 2進）",
+        q: `10進数 <code>${dec}</code> を2進数に変換しなさい。`,
+        note: "0と1のみで入力してください。",
+        unit: "(2進数)",
+        placeholder: "例: 101101",
+        hint: "商が0になるまで2ですだれ算し、余りを下から上に並べます。",
+        answer: bin,
+        check: (v) => v.replace(/\s+/g, "").replace(/^0+(?=\d)/, "") === bin,
+        exp: `${steps.join("<br>")}<br>余りを下から読むと → <strong>${bin}</strong>`
+      };
+    } else if (mode === 3) {
+      // 16進 → 10進
+      const dec = randInt(30, 800);
+      const hex = dec.toString(16).toUpperCase();
+      const mapName = (c) => parseInt(c, 16) >= 10 ? `${c}(${parseInt(c, 16)})` : c;
+      const terms = [...hex].map((c, i) => `${mapName(c)}×16^${hex.length - 1 - i}`);
+      return {
+        tag: "第2回：基数変換（16進 → 10進）",
+        q: `16進数 <code>${hex}</code> を10進数に変換しなさい。`,
+        note: "A=10, B=11, C=12, D=13, E=14, F=15 です。",
+        unit: "(10進数)",
+        placeholder: "例: 701",
+        hint: "各桁に 16の累乗（16⁰=1, 16¹=16, 16²=256）を掛けて足します。",
+        answer: String(dec),
+        check: (v) => v.trim() === String(dec),
+        exp: `<code>${hex}</code> = ${terms.join(" + ")} = <strong>${dec}</strong>`
+      };
+    } else if (mode === 4) {
+      // 10進 → 16進
+      const dec = randInt(40, 800);
+      const hex = dec.toString(16).toUpperCase();
+      let steps = [], cur = dec;
+      while (cur > 0) {
+        const r = cur % 16;
+        steps.push(`${cur} ÷ 16 = ${Math.floor(cur/16)} 余り <strong>${r}</strong>${r >= 10 ? ` (${r.toString(16).toUpperCase()})` : ""}`);
+        cur = Math.floor(cur/16);
+      }
+      return {
+        tag: "第2回：基数変換（10進 → 16進）",
+        q: `10進数 <code>${dec}</code> を16進数に変換しなさい。`,
+        note: "10〜15は A〜F で入力してください（大文字・小文字どちらでも可）。",
+        unit: "(16進数)",
+        placeholder: "例: 2BD",
+        hint: "商が0になるまで16ですだれ算し、余り（10以上はA〜F）を下から上に並べます。",
+        answer: hex,
+        check: (v) => v.trim().toUpperCase() === hex,
+        exp: `${steps.join("<br>")}<br>余りを下から読むと → <strong>${hex}</strong>`
+      };
+    } else {
+      // 2進(8bit) → 16進
+      const dec = randInt(20, 255);
+      const bin = dec.toString(2).padStart(8, "0");
+      const hex = dec.toString(16).toUpperCase().padStart(2, "0");
+      const hi = bin.slice(0, 4), lo = bin.slice(4);
+      return {
+        tag: "第2回：基数変換（2進 → 16進）",
+        q: `8桁の2進数 <code>${hi} ${lo}</code> を16進数（2桁）に変換しなさい。`,
+        note: "4bitずつ区切って16進数1桁に直します。",
+        unit: "(16進数)",
+        placeholder: "例: A5",
+        hint: `上位4桁(${hi}) と 下位4桁(${lo}) をそれぞれ10進数(0〜15)にしてからA〜Fに直します。`,
+        answer: hex,
+        check: (v) => v.trim().toUpperCase().padStart(2, "0") === hex,
+        exp: `<code>${hi}</code> → ${parseInt(hi,2)} (${parseInt(hi,2).toString(16).toUpperCase()})、<code>${lo}</code> → ${parseInt(lo,2)} (${parseInt(lo,2).toString(16).toUpperCase()}) → <strong>${hex}</strong>`
+      };
+    }
+  }
+
+  /* --- 2. 2の補数（4bit） --- */
+  if (chosen === "comp") {
+    const mode = randInt(1, 2);
+    if (mode === 1) {
+      const n = randInt(1, 7); // -1 to -7
+      const posBin = n.toString(2).padStart(4, "0");
+      const invBin = [...posBin].map(b => b === "0" ? "1" : "0").join("");
+      const ans = (16 - n).toString(2).padStart(4, "0");
+      return {
+        tag: "第2回：2の補数（10進 → 4bit補数）",
+        q: `10進数の <code>-${n}</code> を、<strong>4bitの符号あり2進数（2の補数）</strong>で表しなさい。`,
+        note: "必ず4桁（4bit）の0と1で答えてください。",
+        unit: "(4bit)",
+        placeholder: "例: 1011",
+        hint: `まず +${n} を4bitで表し、「0と1を反転させて、最後に1を足す」と求まります。`,
+        answer: ans,
+        check: (v) => v.replace(/\s+/g, "") === ans,
+        exp: `+${n} = <code>${posBin}</code> → 反転 <code>${invBin}</code> → +1 → <strong>${ans}</strong>`
+      };
+    } else {
+      const n = randInt(1, 8);
+      const bin = (16 - n).toString(2).padStart(4, "0");
+      const inv = [...bin].map(b => b === "0" ? "1" : "0").join("");
+      return {
+        tag: "第2回：2の補数（4bit補数 → 10進）",
+        q: `4bitの符号あり2進数 <code>${bin}</code> は、10進数でいくつを表すか？`,
+        note: "マイナス記号（-）を忘れずに半角数字で答えてください。",
+        unit: "(10進数)",
+        placeholder: "例: -5",
+        hint: "最高位が 1 なので負の値です。もう一度「反転＋1」すると絶対値（元の正の数）がわかります。",
+        answer: `-${n}`,
+        check: (v) => v.trim() === `-${n}`,
+        exp: n === 8
+          ? `4bit符号ありでは <code>1000</code> が最小値 <strong>-8</strong> になります。`
+          : `<code>${bin}</code> を反転 <code>${inv}</code> → +1 → <code>${n.toString(2).padStart(4,"0")}</code> (+${n}) なので、元の数は <strong>-${n}</strong>`
+      };
+    }
+  }
+
+  /* --- 3. 固定小数点 --- */
+  if (chosen === "fixed") {
+    const table = [
+      { bin: "0.11", dec: 0.75, steps: ["0.75 × 2 = <strong>1</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.101", dec: 0.625, steps: ["0.625 × 2 = <strong>1</strong>.25", "0.25 × 2 = <strong>0</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.011", dec: 0.375, steps: ["0.375 × 2 = <strong>0</strong>.75", "0.75 × 2 = <strong>1</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.111", dec: 0.875, steps: ["0.875 × 2 = <strong>1</strong>.75", "0.75 × 2 = <strong>1</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.1011", dec: 0.6875, steps: ["0.6875 × 2 = <strong>1</strong>.375", "0.375 × 2 = <strong>0</strong>.75", "0.75 × 2 = <strong>1</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.1101", dec: 0.8125, steps: ["0.8125 × 2 = <strong>1</strong>.625", "0.625 × 2 = <strong>1</strong>.25", "0.25 × 2 = <strong>0</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.0101", dec: 0.3125, steps: ["0.3125 × 2 = <strong>0</strong>.625", "0.625 × 2 = <strong>1</strong>.25", "0.25 × 2 = <strong>0</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.0111", dec: 0.4375, steps: ["0.4375 × 2 = <strong>0</strong>.875", "0.875 × 2 = <strong>1</strong>.75", "0.75 × 2 = <strong>1</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] },
+      { bin: "0.1001", dec: 0.5625, steps: ["0.5625 × 2 = <strong>1</strong>.125", "0.125 × 2 = <strong>0</strong>.25", "0.25 × 2 = <strong>0</strong>.5", "0.5 × 2 = <strong>1</strong>.0"] }
+    ];
+    const item = pick(table);
+    const mode = randInt(1, 2);
+    if (mode === 1) {
+      const frac = item.bin.slice(2);
+      const weights = [0.5, 0.25, 0.125, 0.0625];
+      const terms = [...frac].map((b, i) => b === "1" ? String(weights[i]) : null).filter(Boolean);
+      return {
+        tag: "第2回：固定小数点（2進 → 10進）",
+        q: `2進数の小数 <code>${item.bin}</code> を10進数に変換しなさい。`,
+        note: "半角小数（例: 0.625）で入力してください。",
+        unit: "(10進数)",
+        placeholder: "例: 0.6875",
+        hint: "小数点以下は左から順に 2⁻¹(0.5), 2⁻²(0.25), 2⁻³(0.125), 2⁻⁴(0.0625) を掛けて足します。",
+        answer: String(item.dec),
+        check: (v) => Number(v.trim()) === item.dec && v.trim() !== "",
+        exp: `<code>${item.bin}</code> = ${terms.join(" + ")} = <strong>${item.dec}</strong>`
+      };
+    } else {
+      return {
+        tag: "第2回：固定小数点（10進 → 2進）",
+        q: `10進数の小数 <code>${item.dec}</code> を2進数に変換しなさい。`,
+        note: "0. から始まる半角数字（例: 0.101）で入力してください。",
+        unit: "(2進数)",
+        placeholder: "例: 0.101",
+        hint: "小数部分に「2を掛ける」を繰り返し、出た整数部分を上から下へ順に読みます。",
+        answer: item.bin,
+        check: (v) => v.trim() === item.bin,
+        exp: `${item.steps.join("<br>")}<br>整数部分を上から下に読む → <strong>${item.bin}</strong>`
+      };
+    }
+  }
+
+  /* --- 4. 浮動小数点（16bit） --- */
+  if (chosen === "float") {
+    const cases = [
+      { raw: "111.01", sign: 0, norm: "+1.1101 × 2²", e: 2, mant: "1101" },
+      { raw: "-110.1", sign: 1, norm: "-1.101 × 2²", e: 2, mant: "101" },
+      { raw: "1011.1", sign: 0, norm: "+1.0111 × 2³", e: 3, mant: "0111" },
+      { raw: "-10.11", sign: 1, norm: "-1.011 × 2¹", e: 1, mant: "011" },
+      { raw: "0.011", sign: 0, norm: "+1.1 × 2⁻²", e: -2, mant: "1" },
+      { raw: "-0.00101", sign: 1, norm: "-1.01 × 2⁻³", e: -3, mant: "01" },
+      { raw: "0.1101", sign: 0, norm: "+1.101 × 2⁻¹", e: -1, mant: "101" },
+      { raw: "-0.1101 × 2⁻⁵", sign: 1, norm: "-1.101 × 2⁻⁶", e: -6, mant: "101" }
+    ];
+    const c = pick(cases);
+    const expVal = c.e + 15;
+    const expBin = expVal.toString(2).padStart(5, "0");
+    const mantBin = c.mant.padEnd(10, "0");
+    const full = `${c.sign}${expBin}${mantBin}`;
+    const spaced = `${c.sign} ${expBin} ${mantBin}`;
+    return {
+      tag: "第2回：浮動小数点数（16bit形式）",
+      q: `2進数 <code>${c.raw}</code> を、<strong>16bit浮動小数点表現（符号1bit・指数5bit・仮数10bit、バイアス15）</strong>で表しなさい。`,
+      note: "16桁の0と1を入力してください（区切りスペースは入れても入れなくても正解になります）。",
+      unit: "(16bit)",
+      placeholder: "例: 0 10001 1101000000",
+      hint: "①正規化(1.xxx × 2ⁿ) → ②符号(正0/負1)と仮数(小数点以下を10桁に0埋め) → ③指数nにバイアス15を足して5bit化。",
+      answer: spaced,
+      check: (v) => v.replace(/\s+/g, "") === full,
+      exp: `1. 正規化：<code>${c.norm}</code><br>2. 符号部：<strong>${c.sign}</strong> / 仮数部(10bit)：<strong>${mantBin}</strong><br>3. 指数部：${c.e} + 15 = ${expVal} → 2進数で <strong>${expBin}</strong><br>答え：<code>${spaced}</code>`
+    };
+  }
+
+  /* --- 5. データ量計算（音・画・動） --- */
+  if (chosen === "data") {
+    const mode = randInt(1, 3);
+    if (mode === 1) {
+      // 画像（MBぴったり）
+      const configs = [
+        { bpp: 24, name: "24bitフルカラー", w: 1024, h: 512, unit: "MB", ans: 1.5 },
+        { bpp: 24, name: "24bitフルカラー", w: 1024, h: 1024, unit: "MB", ans: 3 },
+        { bpp: 24, name: "24bitフルカラー", w: 2048, h: 1024, unit: "MB", ans: 6 },
+        { bpp: 8, name: "8bitモノクロ", w: 1024, h: 1024, unit: "MB", ans: 1 },
+        { bpp: 8, name: "8bitインデックスカラー", w: 1024, h: 512, unit: "KB", ans: 512 },
+        { bpp: 16, name: "16bitカラー", w: 512, h: 512, unit: "KB", ans: 512 }
+      ];
+      const cfg = pick(configs);
+      const bits = cfg.bpp * cfg.w * cfg.h;
+      const bytes = bits / 8;
+      return {
+        tag: "第4回：画像データ量の計算",
+        q: `<code>${cfg.name}</code>、解像度 <code>${cfg.w} × ${cfg.h} px</code> の非圧縮画像データ量は約何 <strong>${cfg.unit}</strong> か？`,
+        note: `1Byte = 8bit、1KB = 1,024B、1MB = 1,024KB として計算してください。`,
+        unit: cfg.unit,
+        placeholder: `例: ${cfg.ans}`,
+        hint: "画像データ量[bit] = カラー階調[bit/px] × 横px × 縦px。8で割るとByte、1,024で割るとKB、さらに1,024で割るとMBです。",
+        answer: `${cfg.ans} ${cfg.unit}`,
+        check: (v) => Math.abs(parseFloat(v) - cfg.ans) < 0.01,
+        exp: `${cfg.bpp} × ${cfg.w} × ${cfg.h} = ${bits.toLocaleString()} [bit]<br>÷ 8 = ${bytes.toLocaleString()} [B]<br>${cfg.unit === "MB" ? `÷ 1,024 ÷ 1,024` : `÷ 1,024`} = <strong>${cfg.ans} [${cfg.unit}]</strong>`
+      };
+    } else if (mode === 2) {
+      // 動画（MBぴったり）
+      const configs = [
+        { bpp: 8, name: "階調8bitモノクロ", w: 512, h: 512, fps: 16, sec: 4, ans: 16 },
+        { bpp: 8, name: "階調8bitモノクロ", w: 512, h: 512, fps: 16, sec: 8, ans: 32 },
+        { bpp: 24, name: "24bitフルカラー", w: 512, h: 512, fps: 16, sec: 4, ans: 48 },
+        { bpp: 24, name: "24bitフルカラー", w: 512, h: 512, fps: 30, sec: 2, ans: 45 },
+        { bpp: 16, name: "16bitカラー", w: 256, h: 256, fps: 32, sec: 4, ans: 16 }
+      ];
+      const cfg = pick(configs);
+      const bits = cfg.bpp * cfg.w * cfg.h * cfg.fps * cfg.sec;
+      const bytes = bits / 8;
+      return {
+        tag: "第4回：動画データ量の計算",
+        q: `<code>${cfg.name}</code>、解像度 <code>${cfg.w} × ${cfg.h} px</code>、フレームレート <code>${cfg.fps} fps</code>、時間 <code>${cfg.sec} 秒</code> の非圧縮動画のデータ量は何 <strong>MB</strong> か？`,
+        note: "1Byte = 8bit、1MB = 1,024 × 1,024 B として計算してください（2の累乗に直すと暗算しやすいです）。",
+        unit: "MB",
+        placeholder: `例: ${cfg.ans}`,
+        hint: "動画データ量[bit] = カラー階調 × 横px × 縦px × フレームレート × 時間。Byteに直してから 2²⁰ で割ります。",
+        answer: `${cfg.ans} MB`,
+        check: (v) => Math.abs(parseFloat(v) - cfg.ans) < 0.01,
+        exp: `${cfg.bpp} × ${cfg.w} × ${cfg.h} × ${cfg.fps} × ${cfg.sec} = ${bits.toLocaleString()} [bit]<br>÷ 8 = ${bytes.toLocaleString()} [B]<br>÷ (1,024 × 1,024) = <strong>${cfg.ans} [MB]</strong>`
+      };
+    } else {
+      // 音声（KB または MB）
+      const configs = [
+        { bit: 16, hz: 48, chName: "モノラル", ch: 1, sec: 10, unit: "KB", ans: 960, exactDiv1000: true },
+        { bit: 16, hz: 40, chName: "ステレオ", ch: 2, sec: 5, unit: "KB", ans: 800, exactDiv1000: true },
+        { bit: 24, hz: 50, chName: "ステレオ", ch: 2, sec: 10, unit: "KB", ans: 3000, exactDiv1000: true },
+        { bit: 24, hz: 100, chName: "ステレオ", ch: 2, sec: 30, unit: "MB", ans: 17.2, exactDiv1000: false },
+        { bit: 16, hz: 44.1, chName: "ステレオ", ch: 2, sec: 10, unit: "MB", ans: 1.7, exactDiv1000: false }
+      ];
+      const cfg = pick(configs);
+      const bits = cfg.bit * (cfg.hz * 1000) * cfg.sec * cfg.ch;
+      const bytes = bits / 8;
+      if (cfg.exactDiv1000) {
+        const kb1000 = bytes / 1000;
+        const kb1024 = Math.round((bytes / 1024) * 10) / 10;
+        return {
+          tag: "第3回：音声データ量の計算",
+          q: `量子化ビット数 <code>${cfg.bit}bit</code>、標本化周波数 <code>${cfg.hz}kHz</code>、<code>${cfg.chName}</code>音声、<code>${cfg.sec}秒</code> のデータ量は約何 <strong>KB</strong> か？`,
+          note: "1kHz = 1,000Hz。1KB = 1,024B（または概算 1,000B）のどちらで計算しても正解になるよう調整しています。",
+          unit: "KB",
+          placeholder: `例: ${kb1024}`,
+          hint: `音声データ量[bit] = 量子化ビット数 × 標本化周波数 × 時間 × チャンネル数（モノラル=1, ステレオ=2）。`,
+          answer: `${kb1024} KB (÷1,000なら ${kb1000} KB)`,
+          check: (v) => { const n = parseFloat(v); return Math.abs(n - kb1024) <= 1 || Math.abs(n - kb1000) <= 1; },
+          exp: `${cfg.bit} × (${cfg.hz} × 10³) × ${cfg.sec} × ${cfg.ch} = ${bits.toLocaleString()} [bit]<br>÷ 8 = ${bytes.toLocaleString()} [B]<br>÷ 1,024 ≒ <strong>${kb1024} [KB]</strong>（÷ 1,000 の概算では ${kb1000} KB）`
+        };
+      } else {
+        return {
+          tag: "第3回：音声データ量の計算（資料例題レベル）",
+          q: `量子化ビット数 <code>${cfg.bit}bit</code>、標本化周波数 <code>${cfg.hz}kHz</code>、<code>${cfg.chName}</code>音声、<code>${cfg.sec}秒</code> のデータ量は約何 <strong>MB</strong> か？（小数第1位まで）`,
+          note: "1MB = 2²⁰B（≒ 1.05×10⁶B）として小数第1位まで計算してください。",
+          unit: "MB",
+          placeholder: `例: ${cfg.ans}`,
+          hint: "すべて掛けてbitを出し、8で割ってByteにしたあと、2²⁰(≒1.05×10⁶)で割ります。",
+          answer: `約 ${cfg.ans} MB`,
+          check: (v) => Math.abs(parseFloat(v) - cfg.ans) <= 0.25,
+          exp: `${cfg.bit} × (${cfg.hz} × 10³) × ${cfg.sec} × ${cfg.ch} = ${bits.toExponential(2)} [bit]<br>÷ 8 = ${bytes.toExponential(2)} [B]<br>÷ 2²⁰ ≒ <strong>${cfg.ans} [MB]</strong>`
+        };
+      }
+    }
+  }
+
+  /* --- 6. 論理演算 --- */
+  if (chosen === "logic") {
+    const ops = [
+      { name: "AND（論理積）", svg: "AND", fn: (a,b) => a & b, desc: "両方 1 のとき 1" },
+      { name: "OR（論理和）", svg: "OR", fn: (a,b) => a | b, desc: "少なくとも1つが 1 なら 1" },
+      { name: "NAND（否定論理積）", svg: "NAND", fn: (a,b) => (a & b) ^ 1, desc: "ANDの結果を反転" },
+      { name: "NOR（否定論理和）", svg: "NOR", fn: (a,b) => (a | b) ^ 1, desc: "ORの結果を反転" },
+      { name: "XOR（排他的論理和）", svg: "XOR", fn: (a,b) => a ^ b, desc: "2つの入力が異なるとき 1" },
+      { name: "NOT（論理否定）", svg: "NOT", single: true, fn: (a) => a ^ 1, desc: "入力を反転" }
+    ];
+    const op = pick(ops);
+    const a = randInt(0, 1);
+    const b = randInt(0, 1);
+    const out = op.single ? op.fn(a) : op.fn(a, b);
+    const qText = op.single
+      ? `次のMIL記号の論理回路に <code>入力 A = ${a}</code> を入れたとき、出力はどうなるか？<br>${SVGS[op.svg]}`
+      : `次のMIL記号の論理回路に <code>A = ${a}</code>、<code>B = ${b}</code> を入力したとき、出力はどうなるか？<br>${SVGS[op.svg]}`;
+    return {
+      tag: "第5回：論理演算・MIL記号",
+      q: qText,
+      note: "「0」か「1」のどちらかを選択（または入力）してください。",
+      isBit: true,
+      hint: "まずMIL記号の形（D型=AND、弓型=OR、○付き=反転、二重弧=XOR）を確認しましょう。",
+      answer: String(out),
+      check: (v) => v.trim() === String(out),
+      exp: `この記号は <strong>${op.name}</strong>（${op.desc}）です。<br>${op.single ? `入力 ${a}` : `入力 (${a}, ${b})`} の出力は → <strong>${out}</strong>`
+    };
+  }
+
+  /* --- 7. CPUクロック周波数 --- */
+  const cpuCases = [
+    { ghz: 1.6, clk: 4, ans: 4 },
+    { ghz: 2.4, clk: 3, ans: 8 },
+    { ghz: 2.4, clk: 6, ans: 4 },
+    { ghz: 3.2, clk: 4, ans: 8 },
+    { ghz: 1.8, clk: 6, ans: 3 },
+    { ghz: 2.5, clk: 5, ans: 5 },
+    { ghz: 3.6, clk: 4, ans: 9 },
+    { ghz: 2.0, clk: 8, ans: 2.5 },
+    { ghz: 2.8, clk: 4, ans: 7 }
+  ];
+  const cpu = pick(cpuCases);
+  return {
+    tag: "第6回：CPUクロック周波数と処理回数",
+    q: `クロック周波数 <code>${cpu.ghz} GHz</code> で、1命令の実行に <code>${cpu.clk} クロック</code> かかるCPUは、1秒間に何<strong>億回</strong>の命令を処理できるか？`,
+    note: "1GHz = 1秒に10億回（10⁹回）です。「〇〇億回」の数値のみを入力してください。",
+    unit: "億回 / 秒",
+    placeholder: `例: ${cpu.ans}`,
+    hint: `1GHz = 10億回/秒 なので、「${cpu.ghz} × 10億 ÷ ${cpu.clk}」を計算します。`,
+    answer: `${cpu.ans}億回/秒 (${cpu.ans}×10⁸)`,
+    check: (v) => Math.abs(parseFloat(v) - cpu.ans) < 0.01,
+    exp: `${cpu.ghz} GHz = ${cpu.ghz} × 10⁹ 回/秒（${cpu.ghz * 10}億回/秒）<br>${cpu.ghz * 10}億 ÷ ${cpu.clk} = <strong>${cpu.ans}億回/秒</strong>（${cpu.ans} × 10⁸ 回/秒）`
+  };
+}
+
+function nextDrillProblem() {
+  currentDrill = generateDrillProblem(drillTopic);
+  drillSolved = false;
+  document.getElementById("drillCatTag").textContent = currentDrill.tag;
+  document.getElementById("drillQuestion").innerHTML = currentDrill.q;
+  document.getElementById("drillNote").textContent = currentDrill.note;
+  document.getElementById("drillHintBox").classList.remove("show");
+  document.getElementById("drillHintBox").innerHTML = "💡 " + currentDrill.hint;
+  document.getElementById("drillResult").classList.remove("show", "correct", "wrong");
+
+  const area = document.getElementById("drillInputArea");
+  if (currentDrill.isBit) {
+    area.innerHTML = `
+      <div class="bit-btn-group">
+        <button type="button" class="bit-choice-btn" onclick="submitBitAnswer('0')">0（偽 / False）</button>
+        <button type="button" class="bit-choice-btn" onclick="submitBitAnswer('1')">1（真 / True）</button>
+      </div>`;
+    document.getElementById("drillCheckBtn").style.display = "none";
+  } else {
+    area.innerHTML = `
+      <input type="text" class="drill-input" id="drillAnswerInput" placeholder="${currentDrill.placeholder || ""}" autocomplete="off">
+      <span class="drill-unit">${currentDrill.unit || ""}</span>`;
+    document.getElementById("drillCheckBtn").style.display = "inline-flex";
+    const inp = document.getElementById("drillAnswerInput");
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") checkDrillAnswer(); });
+    setTimeout(() => inp.focus(), 50);
+  }
+}
+
+function toggleDrillHint() {
+  document.getElementById("drillHintBox").classList.toggle("show");
+}
+
+function submitBitAnswer(val) {
+  evaluateDrill(val);
+}
+
+function checkDrillAnswer() {
+  const inp = document.getElementById("drillAnswerInput");
+  if (!inp) return;
+  const val = inp.value;
+  if (!val.trim()) { inp.focus(); return; }
+  evaluateDrill(val);
+}
+
+function evaluateDrill(userVal) {
+  if (drillSolved) return;
+  drillSolved = true;
+  const ok = currentDrill.check(userVal);
+  drillTotal++;
+  if (ok) { drillCorrect++; drillStreak++; }
+  else { drillStreak = 0; }
+
+  document.getElementById("drillScorePill").textContent = `正解: ${drillCorrect} / ${drillTotal}`;
+  document.getElementById("drillStreakPill").textContent = `🔥 連続: ${drillStreak}`;
+
+  const resBox = document.getElementById("drillResult");
+  resBox.classList.add("show", ok ? "correct" : "wrong");
+  document.getElementById("drillResTitle").textContent = ok
+    ? "⭕ 正解！お見事！"
+    : `❌ 不正解…（正解は：${currentDrill.answer}）`;
+  document.getElementById("drillExp").innerHTML = currentDrill.exp;
+}
+
+/* ====== 4. 手書きメモパッド（Canvas） ====== */
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let isDrawing = false;
+let penColor = "#0f172a";
+let canvasHistory = [];
+
+function saveCanvasState() {
+  if (canvasHistory.length > 20) canvasHistory.shift();
+  canvasHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+}
+function undoCanvas() {
+  if (canvasHistory.length > 0) {
+    ctx.putImageData(canvasHistory.pop(), 0, 0);
+  }
+}
+function clearCanvas() {
+  saveCanvasState();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+function setPenColor(color, el) {
+  penColor = color;
+  document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+  if (el) el.classList.add("active");
+}
+function getCanvasPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+canvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  saveCanvasState();
+  isDrawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  const pos = getCanvasPos(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!isDrawing) return;
+  const pos = getCanvasPos(e);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+});
+const stopDrawing = () => { if (isDrawing) { isDrawing = false; ctx.closePath(); } };
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+/* ====== 5. キーボードショートカット & 初期化 ====== */
+document.addEventListener("keydown", (e) => {
+  if (currentView !== "card") return;
+  if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); toggleCardAnswer(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); moveCard(1); }
+  else if (e.code === "ArrowLeft") { e.preventDefault(); moveCard(-1); }
+  else if (e.code === "Enter") { e.preventDefault(); judgeCard(true); }
+});
+
+updateProgressUI();
+applyFilters();
+</script>
+</body>
+</html>
